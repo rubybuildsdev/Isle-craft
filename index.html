@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a9d3d8" />
+    <title>Islecraft</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="app" aria-label="Town view"></main>
+
+    <header class="brand">Islecraft</header>
+
+    <nav class="toolbar panel" aria-label="Tools">
+      <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="btn-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <span class="sep"></span>
+      <button id="btn-grid" aria-pressed="true" title="Toggle grid (G)">Grid</button>
+      <button id="btn-sound" aria-pressed="false" title="Toggle sound (M)">Sound</button>
+      <span class="sep"></span>
+      <button id="btn-share" title="Copy share link">Share</button>
+      <button id="btn-shot" title="Save screenshot">Screenshot</button>
+      <button id="btn-export" title="Download town as JSON">Export</button>
+      <button id="btn-import" title="Load town from JSON">Import</button>
+      <button id="btn-clear" title="Start a new town">New</button>
+      <input id="file-import" type="file" accept="application/json,.json" hidden />
+    </nav>
+
+    <label class="sunbar panel">
+      <span>Time of day</span>
+      <input id="sun" type="range" min="0" max="1" step="0.001" value="0.4" />
+    </label>
+
+    <div id="palette" class="palette panel" role="radiogroup" aria-label="Building color"></div>
+
+    <p class="hint">
+      Click build / repaint · Right-click or Alt-click delete · Right-drag orbit ·
+      Middle-drag pan · Scroll zoom
+    </p>
+
+    <div id="toast" class="toast panel" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
